@@ -6,6 +6,8 @@ Built for Nebius Build Week with Tech Europe. Reel Lab brings research, AI dialo
 
 For example, enter **“How does WhatsApp voice calling infrastructure work?”** The app researches the topic, writes a conversation that explains it, and creates animated diagrams timed to the spoken words.
 
+[Hackathon submission and demo](https://hackathons.techeurope.io/events/nebius-build-week-hackathon-in-partnership-with-nvidia) · [Screenshots](#screenshots) · [Run locally](#run-locally)
+
 ## How it works
 
 1. **Give it a topic.** Create a project by entering the question you want your reel to explain.
@@ -16,6 +18,19 @@ For example, enter **“How does WhatsApp voice calling infrastructure work?”*
 6. **Refine and stitch.** Send an instruction such as “Please correct scene six: make the packet diagram clearer.” Once the scenes are ready, press **Stitch reel** to produce the final MP4.
 
 The demo uses Sundar Pichai and Jensen Huang as scripted characters, with supplied character images and voice samples. The dialogue is AI-generated; it is not a recording or quotation of an actual conversation between them.
+
+## Pipeline
+
+```mermaid
+flowchart TD
+  Question["Question"] --> Research["Tavily research and sources"]
+  Research --> Script["Nemotron dialogue and scene plan"]
+  Script --> Voice["Chatterbox narration"]
+  Voice --> Timing["WhisperX word timing"]
+  Timing --> Scenes["Six independent scene agents"]
+  Research --> Scenes
+  Scenes --> Render["Remotion previews and final MP4"]
+```
 
 ## The workspace
 
